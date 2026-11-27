@@ -1,136 +1,101 @@
-# TASKLY — ENGINEERING GUIDE
+# Taskly
 
-## 01. Architecture & Project Structure
+Taskly is a task management application built with React, TypeScript, Vite, and Tailwind CSS.
 
-**Architecture:** Feature-Based Architecture + Atomic Design  
-**Stack:** React · TypeScript · Vite · Tailwind CSS
+---
+
+## 1. Project Structure
 
 ```text
 .
-├── .gitignore
-├── .oxlintrc.json
-├── .prettierrc.json
-├── dist/
-│   ├── assets/
-│   │   ├── index-aj-zmUPw.js
-│   │   └── index-nkAqg09b.css
-│   └── index.html
 ├── docs/
 │   └── images/
-│       ├── projects-list-reference.png
-│       └── side-navbar-shell.png
-├── index.html
-├── package.json
-├── pnpm-lock.yaml
-├── README.md
 ├── src/
 │   ├── features/
 │   │   ├── auth/
 │   │   ├── profile/
-│   │   │   └── ProfileMenu.tsx
 │   │   └── tasks/
-│   ├── index.css
-│   ├── main.tsx
 │   ├── shared/
 │   │   └── ui/
 │   │       ├── atoms/
-│   │       │   ├── Button.tsx
-│   │       │   ├── Icon.tsx
-│   │       │   └── TextInput.tsx
 │   │       ├── molecules/
-│   │       │   └── SidebarLink.tsx
 │   │       └── organisms/
-│   │           ├── AppShell.tsx
-│   │           └── SideNavBar.tsx
-│   └── vite-env.d.ts
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── pnpm-lock.yaml
 └── vite.config.ts
 ```
 
-| Directory           | Responsibility                                   |
-| ------------------- | ------------------------------------------------ |
-| `app/`              | Application entry, routing, global configuration |
-| `features/`         | Feature-specific pages, components, and logic    |
-| `shared/atoms/`     | Basic reusable UI elements                       |
-| `shared/molecules/` | Combinations of basic UI elements                |
-| `shared/organisms/` | Larger reusable UI sections                      |
-| `styles/`           | Global styles and design foundations             |
+- `features/`: Contains components and pages for each feature.
+- `atoms/`: Basic components such as buttons and inputs.
+- `molecules/`: Components made from smaller elements.
+- `organisms/`: Larger components such as the sidebar.
+- `docs/`: Project reference images.
 
-**Architecture Rules**
+## 2. Shared Components
 
-- Feature-specific code stays inside its feature.
-- Shared components must have a genuine reuse case.
-- Avoid duplication and premature abstraction.
-- Keep component responsibilities focused.
-- Use `index.tsx` for component entry files and `index.ts` for exports where appropriate.
-- Keep Vite's `main.tsx` entry point. No Next.js.
+| Component         | Description                                          | Used In                                                                                       |
+| ----------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| SideNavBar        | Desktop navigation with an active item.              | Projects List, Project Members, Tasks Board, Epics List, Analytics, Add Project, Task Details |
+| Mobile Navigation | Mobile menu with open and closed states.             | Mobile Layout                                                                                 |
+| Profile Area      | Displays the user's name, role, and avatar.          | Main desktop screens                                                                          |
+| Form Controls     | Text inputs, text areas, dropdowns, and date fields. | Sign Up, Accept Invitation, Add/Edit Project, Invite Member, Add Task                         |
+| Action Buttons    | Primary and secondary buttons.                       | Forms, popups, and task details                                                               |
+| Popup Dialog      | Popup layout for forms and actions.                  | Invite Member, Add Task                                                                       |
 
----
+### Component States and Responsive Behavior
 
-## 02. Design Source
+| Component     | States                          | Responsive Behavior                     |
+| ------------- | ------------------------------- | --------------------------------------- |
+| SideNavBar    | Active, inactive                | Desktop sidebar; mobile navigation menu |
+| Buttons       | Default, hover, disabled        | Adjusts to available screen width       |
+| Form Controls | Default, focused, filled, error | Full-width fields on smaller screens    |
+| Profile Area  | Default                         | Adapts to desktop and mobile layouts    |
+| Popup Dialog  | Open, closed                    | Adjusts to smaller screen sizes         |
 
-**Figma — Taskly UI Design**
+## 3. Design Tokens — Colors
 
-[Open Taskly Design in Figma](https://www.figma.com/design/F6eVBdtAY3XQ4fSdNtGVVc/Rafiq-%7C-Taskly-%7C-Tasks-Management?node-id=1-1225)
+| Figma Style          | HEX Values                                 |
+| -------------------- | ------------------------------------------ |
+| `Primary/Default`    | `#003D9B`, `#0052CC`, `#0C56D0`, `#001848` |
+| `Background/Default` | `#FFFFFF`, `#F9F9FF`, `#FAFAFA`            |
+| `Background/Surface` | `#F0F1F5`                                  |
+| `Text/Primary`       | `#222529`                                  |
+| `Status/Error`       | `#BA1A1A`                                  |
+| `Status/Success`     | `#82F9BE`                                  |
+| `Palette/Color 001`  | `#434654`                                  |
+| `Palette/Color 003`  | `#F1F3FF`                                  |
+| `Palette/Color 004`  | `#94A3B8`                                  |
+| `Palette/Color 009`  | `#64748B`                                  |
 
-<text>**Design inspection is mandatory before UI implementation.**</text>
+## 4. Typography
 
-Review the actual screens, components, variables, and styles. Use Figma as the source of truth.
+**Font Family:** Inter
 
-### Shared Components — Baseline Checklist
+| Text Style     | Weight    | Size | Line Height |
+| -------------- | --------- | ---: | ----------: |
+| Display Medium | Semi Bold | 36px |        40px |
+| Heading H1     | Semi Bold | 30px |        36px |
+| Heading H2     | Semi Bold | 24px |        32px |
+| Heading H3     | Bold      | 20px |        28px |
+| Body Large     | Regular   | 16px |        24px |
+| Body Medium    | Medium    | 14px |        20px |
+| Body Small     | Medium    | 12px |        18px |
+| Label Large    | Bold      | 16px |        24px |
+| Caption        | Bold      | 11px |        16px |
+| Micro          | Bold      | 10px |        15px |
 
-| Category  | Components to verify                                        |
-| --------- | ----------------------------------------------------------- |
-| Atoms     | Button, Input, Checkbox, Badge, Avatar, Icon                |
-| Molecules | Search Bar, Form Field, Dropdown, Task Item, Filter Control |
-| Organisms | Sidebar, Topbar, Task List, Modal, Profile Menu             |
+## 5. Additional Design Tokens
 
-For each confirmed shared component, establish:
+| Property        | Value                                      |
+| --------------- | ------------------------------------------ |
+| Border Radius   | 10px                                       |
+| Border Width    | 1px                                        |
+| Layout Gap      | 16px                                       |
+| Palette Opacity | 5%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80% |
 
-- Component name and purpose.
-- Screens where it is used.
-- Variants and states.
-- Consistent styling and behavior.
+## 6. Design Reference
 
-Do not assume every listed component exists. Confirm reuse across screens before classifying it as shared.
-
-### Design Tokens — Initial Color References
-
-The following values are provisional references, **not confirmed Figma values**.
-
-| Token          | Reference HEX | Usage                          |
-| -------------- | ------------- | ------------------------------ |
-| Primary        | `#4F46E5`     | Primary actions                |
-| Primary Hover  | `#4338CA`     | Interactive states             |
-| Background     | `#F9FAFB`     | Main application background    |
-| Surface        | `#FFFFFF`     | Cards and panels               |
-| Text Primary   | `#111827`     | Main content                   |
-| Text Secondary | `#6B7280`     | Supporting content             |
-| Border         | `#E5E7EB`     | Borders and dividers           |
-| Success        | `#16A34A`     | Completed states               |
-| Warning        | `#F59E0B`     | Warnings and medium priority   |
-| Danger         | `#DC2626`     | Errors and destructive actions |
-
-**Required Figma verification:**
-
-- Extract actual HEX values from existing variables and styles.
-- Identify recurring semantic color roles.
-- Verify typography, spacing, radii, and shadows.
-- Replace provisional references with verified design values.
-- Keep the resulting tokens consistent throughout the application.
-
----
-
-## 03. Implementation Standards
-
-1. Figma is the visual source of truth.
-2. Reuse established shared components.
-3. Keep feature logic isolated.
-4. Maintain consistent design tokens.
-5. Avoid unnecessary dependencies and abstractions.
-6. Follow the existing project conventions.
-7. Do not modify unrelated features or project structure.
-
-**Engineering objective:** A maintainable, consistent, feature-oriented application with a minimal and genuinely reusable component system.
+[Taskly — Figma Design](https://www.figma.com/design/F6eVBdtAY3XQ4fSdNtGVVc/Rafiq-%7C-Taskly-%7C-Tasks-Management?node-id=1-1225)
