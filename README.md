@@ -99,3 +99,16 @@ Taskly is a task management application built with React, TypeScript, Vite, and 
 ## 6. Design Reference
 
 [Taskly — Figma Design](https://www.figma.com/design/F6eVBdtAY3XQ4fSdNtGVVc/Rafiq-%7C-Taskly-%7C-Tasks-Management?node-id=1-1225)
+
+## 7. User Registration
+
+The registration page is available at `/sign-up` and sends sign-up requests to
+Supabase Auth. Configure the following Vite environment variables before
+running the app:
+
+- `VITE_SUPABASE_URL` — the Supabase project URL.
+- `VITE_SUPABASE_PUBLISHABLE_KEY` — the project's public publishable key
+  (or `VITE_SUPABASE_ANON_KEY` for older projects). Never use a secret or
+  service-role key in the frontend.
+
+After a successful registration, the page redirects to `/login`.
